@@ -199,6 +199,13 @@
 				remote-endpoint = <&gc4653_out0>;
 				data-lanes = <1 2>;
 			};
+
+			mipi_in: endpoint@9 {
+				reg = <9>;
+				remote-endpoint = <&hdmiin_out0>;
+				data-lanes = <1 2 3 4>;
+			};
+
 		};
 		port@1 {
 			reg = <1>;
@@ -451,6 +458,33 @@
 		rockchip,vcm-mclk = <0>;
 		rockchip,vcm-t-src = <0>;
 		rockchip,camera-module-facing = "back";
+	};
+
+	rk628_csi_v4l2: rk628_csi_v4l2@50 {
+		status = "disabled";
+		reg = <0x50>;
+		compatible = "rockchip,rk628-csi-v4l2";
+
+		clocks = <&ext_cam0_24m_clk>;
+		clock-names = "xvclk";
+
+		interrupt-parent = <&gpio1>;
+		interrupts = <RK_PD2 IRQ_TYPE_LEVEL_HIGH>;
+		reset-gpios = <&gpio1 RK_PD3 GPIO_ACTIVE_LOW>;
+
+		continues-clk = <1>;
+
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "RK628-CSI";
+		rockchip,camera-module-lens-name = "NC";
+
+	        port {
+			hdmiin_out0: endpoint {
+				remote-endpoint = <&mipi_in>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
 	};
 
 	imx415_0: imx415@1a {
